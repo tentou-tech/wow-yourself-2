@@ -8,7 +8,6 @@ export type Manga = {
   finished: number
   age_limit: number
   is_active: boolean
-  manga_collections: any[]
   manga_creators: {
     creator: {
       id: number
@@ -67,9 +66,4 @@ export type Manga = {
   }[]
   manga_subscribers: any[]
   manga_creator_requests: any[]
-  story_mangas: {
-    story_ip_asset: {
-      ip_asset_id: string
-    }
-  }[]
 }

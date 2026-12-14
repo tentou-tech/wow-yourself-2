@@ -12,7 +12,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { useIsClient, useWindowSize } from 'usehooks-ts'
-import { useAccount, useBalance, useDisconnect } from 'wagmi'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -22,16 +21,12 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const { setOpenSignInDialog } = useSignInDialog()
   const { user, removeUser } = useUserStore()
-  const { disconnect } = useDisconnect()
-  const { data } = useBalance({ address: user?.active_wallet_address as `0x${string}` })
-  const { isConnected, chain } = useAccount()
   const { width } = useWindowSize()
   const isClient = useIsClient()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const { isLoggedIn } = useLoggedIn()
   const logoutHandler = () => {
     removeUser()
-    if (isConnected) disconnect()
   }
   if (!isClient) return null
   return (

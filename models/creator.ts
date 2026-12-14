@@ -10,7 +10,6 @@ export type Creator = {
   socials: Record<string, string> | null
   total_subscribers: number
   isActive: boolean
-  wallet_address: string | null
   created_at: string
   manga_creators: {
     manga: {
@@ -48,7 +47,6 @@ export type Creator = {
         chapter_number: number
         chapter_name: string
       }[]
-      contract_addresses: string[]
       manga_languages: {
         id: number
         is_main_language: boolean

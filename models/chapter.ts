@@ -6,7 +6,6 @@ export interface ChapterDetail {
   thumbnail_url: string
   status: string
   pushlish_date: string
-  chapter_collections: any[]
   chapter_languages: {
     language_id: number
     detail: {

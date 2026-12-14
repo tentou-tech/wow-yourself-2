@@ -23,7 +23,6 @@ import { create } from 'zustand'
 // Local components
 import { setAccessToken, setRefreshToken } from '@/lib/token'
 import SignUpDialog from '../signup-dialog'
-import Connectors from './connectors'
 import OAuth from './oauth'
 import { authorizerInstance } from '@/services/authorizer'
 
@@ -56,7 +55,6 @@ export const useSignInDialog = create<{
  *
  * Handles user authentication with multiple sign-in methods:
  * - Email/password authentication
- * - Wallet connection
  * - OAuth providers
  *
  * Also manages missing user information collection after successful authentication
@@ -216,24 +214,16 @@ export default function SignInDialog() {
     <>
       {/* Main Sign-In Dialog */}
       <Dialog open={openSignInDialog} onOpenChange={setOpenSignInDialog}>
-        <DialogContent className=''>
+        <DialogContent className='!max-w-md'>
           <DialogHeader className='hidden'>
             <DialogTitle>Sign In</DialogTitle>
           </DialogHeader>
           <div className='flex items-center flex-col w-full gap-5'>
             <div className='text-center font-bold w-full'>Sign in to Punkga</div>
-            <div className='grid grid-cols-2 divide-x divide-Border-border-primary w-full'>
-              {/* Wallet Connection Section */}
-              <div className='pr-4 space-y-3'>
-                <div className='font-semibold'>Sign in with wallet</div>
-                <div className='text-sm'>
-                  If you don&apos;t have a wallet, you can select a provider and create one now
-                </div>
-                <Connectors tokenHandler={tokenHandler} />
-              </div>
+            <div className='w-full'>
               {/* Email/Password Sign-In Section */}
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className='pl-4 space-y-4'>
+                <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-4'>
                   <div className='font-semibold'>Sign in with email</div>
                   <FormField
                     control={form.control}

@@ -7,7 +7,6 @@ import DecorImage20 from '@/assets/decor_image_20.jpg'
 import DecorImage7 from '@/assets/decor_image_7.png'
 import Divider from '@/assets/Divider.png'
 import { useSignInDialog } from '@/components/signin-dialog'
-import { Web3Providers } from '@/components/web3-providers'
 import { Spinner } from '@/components/ui/spinner'
 import { useLoggedIn } from '@/hooks/useLoggedIn'
 import { cn } from '@/lib/utils'
@@ -118,137 +117,135 @@ export default function Page() {
   }
 
   return (
-    <Web3Providers>
-      <div className={`${inter.className} overflow-x-hidden`}>
-        <GuidePopup isOpen={isGuideOpen} setIsOpen={setIsGuideOpen} />
-        <CheckinSuccessPopup isOpen={isCheckinSuccessOpen} onClose={closeCheckinSuccessPopup} />
-        <QuizPopup
-          isOpen={isQuizOpen}
-          onClose={closeQuizPopup}
-          quizQuest={quizQuest}
-          callback={() => {
-            fetchQuests()
-            mutate()
-          }}
+    <div className={`${inter.className} overflow-x-hidden`}>
+      <GuidePopup isOpen={isGuideOpen} setIsOpen={setIsGuideOpen} />
+      <CheckinSuccessPopup isOpen={isCheckinSuccessOpen} onClose={closeCheckinSuccessPopup} />
+      <QuizPopup
+        isOpen={isQuizOpen}
+        onClose={closeQuizPopup}
+        quizQuest={quizQuest}
+        callback={() => {
+          fetchQuests()
+          mutate()
+        }}
+      />
+      <Header />
+      <div className='h-45 z-40 bg-[#345EB0] relative p-6'>
+        <div
+          className='origin-center absolute inset-0 pointer-events-none opacity-15'
+          style={{ backgroundImage: `url(${DecorImage7.src})`, backgroundSize: '100% auto' }}></div>
+        <Image
+          src={DecorImage19}
+          alt='Decor Image 19'
+          className='absolute hidden pointer-events-none md:block right-0 bottom-0 w-auto h-[130%]'
         />
-        <Header />
-        <div className='h-45 z-40 bg-[#345EB0] relative p-6'>
-          <div
-            className='origin-center absolute inset-0 pointer-events-none opacity-15'
-            style={{ backgroundImage: `url(${DecorImage7.src})`, backgroundSize: '100% auto' }}></div>
-          <Image
-            src={DecorImage19}
-            alt='Decor Image 19'
-            className='absolute hidden pointer-events-none md:block right-0 bottom-0 w-auto h-[130%]'
-          />
-          <div
-            className='h-10 absolute bottom-0 left-0 right-0 scale-y-[-1] bg-repeat'
-            style={{ backgroundImage: `url(${Divider.src})`, backgroundSize: 'auto 100%' }}></div>
-          <div className='relative'>
-            <h1 className='font-extrabold absolute top-0 left-7 font-paytone-one text-[50px] leading-none text-white'>
-              Tiên tri
-              <br />
-              Tài ba
-            </h1>
-          </div>
-        </div>
-        <div className='grid grid-cols-1 lg:grid-cols-[1fr_460px] gap-8 mt-4 px-3'>
-          <div className='space-y-2.5'>
-            {user && (
-              <div className='pb-2.5 px-3 flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between border-b border-black/20'>
-                <div className='flex items-center gap-4'>
-                  <Image
-                    src={user.picture || Avatar}
-                    alt='Avatar'
-                    width={56}
-                    height={56}
-                    className='w-14 h-14 rounded-full overflow-hidden border border-[#D73930]'
-                  />
-                  <div className='font-paytone-one font-bold text-2xl'>{user.nickname}</div>
-                </div>
-                <div className='flex shrink-0'>
-                  <div className='py-3 px-6 flex flex-col items-center gap-1 border-r border-black/20 flex-1 text-center shrink-0'>
-                    <div className='font-paytone-one text-[#D73930] font-bold text-4xl  whitespace-nowrap'>
-                      {userRank?.dream}
-                    </div>
-                    <div className='text-[#323239] font-semibold text-sm  whitespace-nowrap'>STAR</div>
-                  </div>
-                  <div className='py-3 px-6 flex flex-col items-center gap-1 flex-1 shrink-0'>
-                    <div className='font-paytone-one text-[#D73930] font-bold text-4xl  whitespace-nowrap'>
-                      {getRankTier(userRank?.rank)}
-                    </div>
-                    <div className='text-[#323239] font-semibold text-sm  whitespace-nowrap'>EVENT RANK</div>
-                  </div>
-                </div>
-              </div>
-            )}
-            <div
-              onClick={() => setIsGuideOpen(true)}
-              className='flex justify-end text-sm text-Text-Default-text-quaternary cursor-pointer underline px-3 gap-1 items-center'>
-              <AlertCircle className='size-4' />
-              <span>Thể lệ chương trình</span>
-            </div>
-            <div className='grid grid-cols-1 md:grid-cols-[492px_1fr] lg:grid-cols-1 xl:grid-cols-[492px_1fr] px-3 gap-4'>
-              <div className='space-y-2'>
-                <div className='rounded-sm p-4 md:h-23.5 flex flex-col md:flex-row md:justify-between md:items-center bg-[#D73930] gap-4'>
-                  <div className='flex items-center gap-4'>
-                    <div className='w-16 h-16 flex flex-col items-center justify-center text-[#FFFF7C]'>
-                      <div className='font-bold text-3xl'>{getRewardAmount()}</div>
-                      <div className='font-semibold text-sm'>Star</div>
-                    </div>
-                    <div className='space-y-1'>
-                      <div className='font-paytone-one font-bold text-white'>Daily Check-in</div>
-                      <div className='text-[#D9D9DE] text-sm font-semibold'>11/01/2026 - 15/03/2026</div>
-                    </div>
-                  </div>
-                  <button
-                    disabled
-                    className='rounded-sm h-10 w-full md:w-fit px-3.5 font-paytone-one text-lg font-semibold bg-[#BCBCBC] text-[#0A0A0B] cursor-not-allowed flex items-center justify-center gap-2'>
-                    Đã kết thúc
-                  </button>
-                </div>
-                <div className='rounded-sm p-4 md:h-23.5 flex flex-col md:flex-row md:justify-between md:items-center bg-[#D73930] gap-4'>
-                  <div className='flex items-center gap-4'>
-                    <div className='w-16 h-16 flex flex-col items-center justify-center text-[#FFFF7C]'>
-                      <div className='font-bold text-3xl'>{getRewardAmount()}</div>
-                      <div className='font-semibold text-sm'>Star</div>
-                    </div>
-                    <div className='space-y-1'>
-                      <div className='font-paytone-one font-bold text-white'>Đố vui mỗi ngày</div>
-                      <div className='text-[#D9D9DE] text-sm font-semibold'>11/01/2026 - 15/03/2026</div>
-                    </div>
-                  </div>
-                  <button
-                    disabled
-                    className='rounded-sm h-10 w-full md:w-fit px-3.5 grid place-items-center font-paytone-one text-lg font-semibold bg-[#BCBCBC] text-[#0A0A0B] cursor-not-allowed'>
-                    Đã kết thúc
-                  </button>
-                </div>
-              </div>
-              <div className='w-full h-49 relative rounded-sm overflow-hidden'>
-                <Image src={DecorImage20} alt='Decor Image 20' fill />
-                <div className='bg-linear-to-b from-transparent to-black absolute inset-0 p-6 flex flex-col justify-end items-center gap-4'>
-                  <div className='space-y-1.5 text-center w-full text-white'>
-                    <div className='w-full font-paytone-one text-[28px] font-semibold'>Dự đoán Team Đoạt giải</div>
-                    <div className='font-semibold text-sm'>16/03/2026 - 20/03/2026</div>
-                  </div>
-                  <button className='bg-[#BCBCBC] text-[#0A0A0B] rounded-sm h-11 px-3.5 grid place-items-center w-fit font-paytone-one text-xl font-semibold cursor-pointer'>
-                    Coming soon
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div className='pt-4 space-y-4 px-3'>
-              <h2 className='font-paytone-one font-bold text-[32px]'>Rankings</h2>
-              <Chart />
-            </div>
-            <div className='py-4 space-y-4 px-3'>
-              <RewardRedemption userStars={userRank?.dream} onRedeemSuccess={() => mutate()} />
-            </div>
-          </div>
-          <CommunityPrize refreshUserRankData={mutate} />
+        <div
+          className='h-10 absolute bottom-0 left-0 right-0 scale-y-[-1] bg-repeat'
+          style={{ backgroundImage: `url(${Divider.src})`, backgroundSize: 'auto 100%' }}></div>
+        <div className='relative'>
+          <h1 className='font-extrabold absolute top-0 left-7 font-paytone-one text-[50px] leading-none text-white'>
+            Tiên tri
+            <br />
+            Tài ba
+          </h1>
         </div>
       </div>
-    </Web3Providers>
+      <div className='grid grid-cols-1 lg:grid-cols-[1fr_460px] gap-8 mt-4 px-3'>
+        <div className='space-y-2.5'>
+          {user && (
+            <div className='pb-2.5 px-3 flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between border-b border-black/20'>
+              <div className='flex items-center gap-4'>
+                <Image
+                  src={user.picture || Avatar}
+                  alt='Avatar'
+                  width={56}
+                  height={56}
+                  className='w-14 h-14 rounded-full overflow-hidden border border-[#D73930]'
+                />
+                <div className='font-paytone-one font-bold text-2xl'>{user.nickname}</div>
+              </div>
+              <div className='flex shrink-0'>
+                <div className='py-3 px-6 flex flex-col items-center gap-1 border-r border-black/20 flex-1 text-center shrink-0'>
+                  <div className='font-paytone-one text-[#D73930] font-bold text-4xl  whitespace-nowrap'>
+                    {userRank?.dream}
+                  </div>
+                  <div className='text-[#323239] font-semibold text-sm  whitespace-nowrap'>STAR</div>
+                </div>
+                <div className='py-3 px-6 flex flex-col items-center gap-1 flex-1 shrink-0'>
+                  <div className='font-paytone-one text-[#D73930] font-bold text-4xl  whitespace-nowrap'>
+                    {getRankTier(userRank?.rank)}
+                  </div>
+                  <div className='text-[#323239] font-semibold text-sm  whitespace-nowrap'>EVENT RANK</div>
+                </div>
+              </div>
+            </div>
+          )}
+          <div
+            onClick={() => setIsGuideOpen(true)}
+            className='flex justify-end text-sm text-Text-Default-text-quaternary cursor-pointer underline px-3 gap-1 items-center'>
+            <AlertCircle className='size-4' />
+            <span>Thể lệ chương trình</span>
+          </div>
+          <div className='grid grid-cols-1 md:grid-cols-[492px_1fr] lg:grid-cols-1 xl:grid-cols-[492px_1fr] px-3 gap-4'>
+            <div className='space-y-2'>
+              <div className='rounded-sm p-4 md:h-23.5 flex flex-col md:flex-row md:justify-between md:items-center bg-[#D73930] gap-4'>
+                <div className='flex items-center gap-4'>
+                  <div className='w-16 h-16 flex flex-col items-center justify-center text-[#FFFF7C]'>
+                    <div className='font-bold text-3xl'>{getRewardAmount()}</div>
+                    <div className='font-semibold text-sm'>Star</div>
+                  </div>
+                  <div className='space-y-1'>
+                    <div className='font-paytone-one font-bold text-white'>Daily Check-in</div>
+                    <div className='text-[#D9D9DE] text-sm font-semibold'>11/01/2026 - 15/03/2026</div>
+                  </div>
+                </div>
+                <button
+                  disabled
+                  className='rounded-sm h-10 w-full md:w-fit px-3.5 font-paytone-one text-lg font-semibold bg-[#BCBCBC] text-[#0A0A0B] cursor-not-allowed flex items-center justify-center gap-2'>
+                  Đã kết thúc
+                </button>
+              </div>
+              <div className='rounded-sm p-4 md:h-23.5 flex flex-col md:flex-row md:justify-between md:items-center bg-[#D73930] gap-4'>
+                <div className='flex items-center gap-4'>
+                  <div className='w-16 h-16 flex flex-col items-center justify-center text-[#FFFF7C]'>
+                    <div className='font-bold text-3xl'>{getRewardAmount()}</div>
+                    <div className='font-semibold text-sm'>Star</div>
+                  </div>
+                  <div className='space-y-1'>
+                    <div className='font-paytone-one font-bold text-white'>Đố vui mỗi ngày</div>
+                    <div className='text-[#D9D9DE] text-sm font-semibold'>11/01/2026 - 15/03/2026</div>
+                  </div>
+                </div>
+                <button
+                  disabled
+                  className='rounded-sm h-10 w-full md:w-fit px-3.5 grid place-items-center font-paytone-one text-lg font-semibold bg-[#BCBCBC] text-[#0A0A0B] cursor-not-allowed'>
+                  Đã kết thúc
+                </button>
+              </div>
+            </div>
+            <div className='w-full h-49 relative rounded-sm overflow-hidden'>
+              <Image src={DecorImage20} alt='Decor Image 20' fill />
+              <div className='bg-linear-to-b from-transparent to-black absolute inset-0 p-6 flex flex-col justify-end items-center gap-4'>
+                <div className='space-y-1.5 text-center w-full text-white'>
+                  <div className='w-full font-paytone-one text-[28px] font-semibold'>Dự đoán Team Đoạt giải</div>
+                  <div className='font-semibold text-sm'>16/03/2026 - 20/03/2026</div>
+                </div>
+                <button className='bg-[#BCBCBC] text-[#0A0A0B] rounded-sm h-11 px-3.5 grid place-items-center w-fit font-paytone-one text-xl font-semibold cursor-pointer'>
+                  Coming soon
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className='pt-4 space-y-4 px-3'>
+            <h2 className='font-paytone-one font-bold text-[32px]'>Rankings</h2>
+            <Chart />
+          </div>
+          <div className='py-4 space-y-4 px-3'>
+            <RewardRedemption userStars={userRank?.dream} onRedeemSuccess={() => mutate()} />
+          </div>
+        </div>
+        <CommunityPrize refreshUserRankData={mutate} />
+      </div>
+    </div>
   )
 }
